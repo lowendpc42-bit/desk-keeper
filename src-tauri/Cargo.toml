@@ -1,12 +1,12 @@
 [package]
-name = "desk-keeper"
+name = "orset"
 version = "0.1.0"
 description = "File the downloads on your desk"
-authors = ["Desk Keeper"]
+authors = ["Orset"]
 edition = "2021"
 
 [lib]
-name = "desk_keeper_lib"
+name = "orset_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
@@ -20,6 +20,11 @@ serde_json = "1"
 tauri = { version = "2", features = ["tray-icon"] }
 tauri-plugin-autostart = "2"
 tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-single-instance = "2"
+tauri-winrt-notification = "0.8"
+trash = "5"
 tar = "0.4"
 unrar = "0.5"
 zip = "2"
+sha2 = "0.11.3"

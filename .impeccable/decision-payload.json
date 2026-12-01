@@ -1,0 +1,131 @@
+{
+  "title": "Choose the Orset visual world",
+  "question": "Full UI redesign. Your brief pins dark grain, soft noise, sharp corners, and a polished minimal shell. Pick the world to build.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Charcoal Night Desk",
+      "kicker": "THE ROLL",
+      "lineage": "night stationery desk and tansu drawers under a soft lamp",
+      "thesis": "A quiet charcoal desk with rich monochrome grain, soft lamp glow, and sharp modern filing controls.",
+      "palette": ["#0E0F12", "#17181C", "#2A2C33", "#C8CCD4", "#8B5CF6", "#F2F4F8"],
+      "materials": ["soft grey grain field", "monochrome noise", "hairline rules", "4px corners", "soft lamp wash"],
+      "viewport": "Side rail and desk work area over a full-bleed grain ground; brand and Watching state top-left; file list leads with File as the primary action.",
+      "risk": "Grain can turn muddy if contrast and alignment are not exact.",
+      "raised": [
+        { "from": "warm-consumer-app", "raise": "Accent color appears only on pressable primary actions and live selection." },
+        { "from": "orienteering-map", "raise": "Watching and Paused read as a tiny legend-clear status, not decoration." },
+        { "from": "streaming-wall", "raise": "The active row lifts slightly while neighbors soften." },
+        { "from": "cassette-j-card", "raise": "Meta columns stay right-aligned and tabular." },
+        { "from": "zoo-guide-map", "raise": "The rail owns a committed tinted charcoal plane, not a flat grey shell." },
+        { "from": "variable-font-specimen", "raise": "Press and hover feedback feels live and immediate across controls." }
+      ],
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          {"label": "rail", "x": 0, "y": 0, "w": 3, "h": 10, "accent": true},
+          {"label": "title + actions", "x": 3, "y": 0, "w": 9, "h": 2},
+          {"label": "search + filters", "x": 3, "y": 2, "w": 9, "h": 1},
+          {"label": "file rows", "x": 3, "y": 3, "w": 9, "h": 7}
+        ]
+      }
+    },
+    {
+      "id": "model-pick",
+      "label": "Graphite Soft Surface",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "polished dark desktop product with film grain",
+      "thesis": "Familiar modern software chrome on a soft graphite noise field, with one violet action accent.",
+      "palette": ["#121318", "#1A1B21", "#3A3D46", "#E8EAF0", "#A78BFA"],
+      "materials": ["fine film grain", "matte panels", "subtle inset edges", "tight 6px radius"],
+      "viewport": "Standard product shell: tinted rail, sticky page header, dense file table, white primary button.",
+      "risk": "Also the direction most dark-product redesigns land on.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          {"label": "rail", "x": 0, "y": 0, "w": 2, "h": 10, "accent": true},
+          {"label": "header", "x": 2, "y": 0, "w": 10, "h": 2},
+          {"label": "toolbar", "x": 2, "y": 2, "w": 10, "h": 1},
+          {"label": "list", "x": 2, "y": 3, "w": 10, "h": 7}
+        ]
+      }
+    },
+    {
+      "id": "challenger-warm-consumer",
+      "label": "Action-Only Dark Surface",
+      "verdict": "competitive",
+      "lineage": "consumer app action-color discipline, translated dark",
+      "thesis": "Everything quiet until a control can be pressed, then one saturated color appears.",
+      "palette": ["#101114", "#1C1E24", "#FFFFFF", "#22C55E"],
+      "materials": ["soft panels", "clear press states", "reserved action green"],
+      "viewport": "Same desk shell, but primary actions and live toggles own the only saturated color.",
+      "case": "Holds product clarity through ruthless action hierarchy; loses audience sparkle against the night-desk grain world.",
+      "risk": "Can feel plain if the grain atmosphere is removed with the warmth.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          {"label": "rail", "x": 0, "y": 0, "w": 3, "h": 10},
+          {"label": "actions", "x": 3, "y": 0, "w": 9, "h": 2, "accent": true},
+          {"label": "content", "x": 3, "y": 2, "w": 9, "h": 8}
+        ]
+      }
+    },
+    {
+      "id": "challenger-orienteering",
+      "label": "Course Legend Shell",
+      "verdict": "declined",
+      "lineage": "orienteering map and legend",
+      "palette": ["#F5F5F0", "#2C2E2A", "#6B2D8B", "#2BA0FF"],
+      "materials": ["contour texture", "legend table", "course purple"],
+      "case": "Loses both axes: map costume hurts a filing tool and identification is weak.",
+      "kept": "Status colors behave like a legend, never decoration.",
+      "hero": "https://impeccable.style/worlds/cards/notation-diagram-systems-orienteering-map-hero.webp"
+    },
+    {
+      "id": "challenger-streaming",
+      "label": "Focus Lift Wall",
+      "verdict": "declined",
+      "lineage": "streaming title-card wall",
+      "palette": ["#0A0A0A", "#FFFFFF", "#E50914"],
+      "materials": ["poster tiles", "dimmed neighbors", "focus scale"],
+      "case": "Wrong topology for a file desk; clarity collapses.",
+      "kept": "Active row lifts while neighbors soften.",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-streaming-title-card-wall-hero.webp"
+    },
+    {
+      "id": "challenger-cassette",
+      "label": "J-Card Columns",
+      "verdict": "declined",
+      "lineage": "cassette j-card tracklists",
+      "palette": ["#F7F4EC", "#1E3A8A", "#B91C1C"],
+      "materials": ["ballpoint rules", "right-aligned times"],
+      "case": "Audience and clarity both lose for an everyday Windows tray app.",
+      "kept": "Tight right-aligned tabular metadata.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-cassette-j-card-hero.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": false },
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A clean dark desktop organizer shell with a side rail, sticky header, and dense file list.",
+    "palette": ["#111827", "#1F2937", "#3B82F6", "#F9FAFB"],
+    "materials": ["flat panels", "system sans", "soft 8px radius"],
+    "viewport": "Expected product arrangement at full craft: rail, title, actions, searchable rows.",
+    "risk": "Indistinguishable from other dark utilities by design.",
+    "wireframe": {
+      "cols": 12,
+      "rows": 10,
+      "regions": [
+        {"label": "rail", "x": 0, "y": 0, "w": 3, "h": 10},
+        {"label": "header", "x": 3, "y": 0, "w": 9, "h": 2},
+        {"label": "list", "x": 3, "y": 2, "w": 9, "h": 8}
+      ]
+    }
+  },
+  "steer": true
+}

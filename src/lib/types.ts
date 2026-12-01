@@ -1,6 +1,22 @@
+export type NameMatch = "prefix" | "suffix" | "extension";
+
+export type NameRule = {
+  id: string;
+  kind: NameMatch;
+  value: string;
+};
+
 export type CategorySetting = {
   enabled: boolean;
   subpath: string;
+  rules: NameRule[];
+};
+
+export type CustomDrawer = {
+  id: string;
+  name: string;
+  enabled: boolean;
+  rules: NameRule[];
 };
 
 export type Categories = {
@@ -24,6 +40,12 @@ export type AppConfig = {
   watchEnabled: boolean;
   setupComplete: boolean;
   launchAtLogin: boolean;
+  customDrawers: CustomDrawer[];
+  ignore: string[];
+  leftFiles: string[];
+  startInTray: boolean;
+  askBeforeWatch: boolean;
+  quickPaths: string[];
 };
 
 export type PlanAction = "move" | "extract" | "skip";
@@ -37,6 +59,10 @@ export type PreviewRow = {
   category: string;
   action: PlanAction;
   ready: boolean;
+  size: number;
+  modified: number;
+  renamed: boolean;
+  folder: boolean;
 };
 
 export type PreviewResult = {
@@ -83,6 +109,14 @@ export const DRAWERS: {
   { key: "other", label: "Others", hint: "Anything without a folder of its own" },
 ];
 
+export type DrawerEntry = {
+  name: string;
+  path: string;
+  folder: boolean;
+  size: number;
+  modified: number;
+};
+
 export type ShelfDrawer = {
   key: string;
   label: string;
@@ -94,9 +128,66 @@ export type ShelfDrawer = {
   files: number;
   folders: number;
   newest: string[];
+  names: string[];
+  entries: DrawerEntry[];
 };
 
 export type ShelfRoot = {
   path: string;
   drawers: ShelfDrawer[];
+};
+
+export type DuplicateFile = {
+  path: string;
+  fileName: string;
+  size: number;
+  modified: number;
+  kind: "file" | "folder" | string;
+};
+
+export type DuplicateGroup = {
+  id: string;
+  fileType: string;
+  hash: string;
+  size: number;
+  files: DuplicateFile[];
+};
+
+export type DuplicateScan = {
+  folder: string;
+  groups: DuplicateGroup[];
+  scanned: number;
+  warnings: string[];
+};
+
+export type ScanProgress = {
+  phase: string;
+  current: number;
+  total: number;
+  path: string;
+};
+
+export type DeleteFailure = {
+  path: string;
+  message: string;
+};
+
+export type DeleteResult = {
+  deleted: string[];
+  failed: DeleteFailure[];
+};
+
+export type FileProgress = {
+  current: number;
+  total: number;
+};
+
+export type UndoFailure = {
+  id: string;
+  message: string;
+};
+
+export type UndoLastResult = {
+  records: JournalRecord[];
+  failed: UndoFailure[];
 };

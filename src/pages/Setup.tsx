@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { explain, joinPath, pickFolder, saveConfig } from "../lib/api";
+import { Mark } from "../Mark";
+import { explain, pickFolder, saveConfig } from "../lib/api";
 import { DRAWERS, type AppConfig, type Categories } from "../lib/types";
 
-const STEPS = ["Folder", "Places", "Drawers"];
+const STEPS = ["Folder", "Drawers"];
 
 export function Setup({
   initial,
@@ -26,6 +27,13 @@ export function Setup({
     setCategories((current) => ({
       ...current,
       [key]: { ...current[key], enabled: !current[key].enabled },
+    }));
+  }
+
+  function rename(key: keyof Categories, subpath: string) {
+    setCategories((current) => ({
+      ...current,
+      [key]: { ...current[key], subpath },
     }));
   }
 
@@ -61,42 +69,42 @@ export function Setup({
   return (
     <div className="setup">
       <div className="brand">
-        <svg className="mark" viewBox="0 0 28 28" aria-hidden="true">
-          <rect width="28" height="28" rx="8" fill="rgba(255,255,255,0.08)" />
-          <path d="M8 15.5h12" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
-        <span>Desk Keeper</span>
+        <Mark />
+        <span className="brand-copy">
+          <span>Orset</span>
+          <span className="watch-state">Setup</span>
+        </span>
       </div>
       <div className="setup-body">
         <h1>{STEPS[step]}</h1>
         {step === 0 ? (
-          <div className="group">
-            <div className="setting">
-              <span className="path" title={folder}>
-                {folder || "None"}
-              </span>
-              <button type="button" className="texty" onClick={() => void chooseFolder()}>
-                Change
-              </button>
+          <>
+            <p className="lead" style={{ paddingLeft: 0 }}>
+              Pick any folder. Orset makes drawers inside it and keeps files there.
+            </p>
+            <div className="group">
+              <div className="setting">
+                <span className="path" title={folder}>
+                  {folder || "None"}
+                </span>
+                <button type="button" className="texty" onClick={() => void chooseFolder()}>
+                  Change
+                </button>
+              </div>
             </div>
-          </div>
+          </>
         ) : null}
         {step === 1 ? (
           <div className="group">
-            <Place name={categories.archives.subpath || "archive"} path={joinPath(folder, categories.archives.subpath || "archive")} />
-            <Place name="unzip" path={joinPath(folder, "unzip")} />
-            <Place name={categories.installers.subpath || "exe"} path={joinPath(folder, categories.installers.subpath || "exe")} />
-            <Place name={categories.other.subpath || "others"} path={joinPath(folder, categories.other.subpath || "others")} />
-          </div>
-        ) : null}
-        {step === 2 ? (
-          <div className="group">
             {DRAWERS.map((drawer) => (
-              <div className="setting" key={drawer.key}>
+              <div className="setting is-drawer" key={drawer.key}>
                 <span className="name">{drawer.label}</span>
-                <span className="path" title={joinPath(folder, categories[drawer.key].subpath)}>
-                  {categories[drawer.key].subpath}
-                </span>
+                <input
+                  className="pathish"
+                  aria-label={`${drawer.label} name`}
+                  value={categories[drawer.key].subpath}
+                  onChange={(event) => rename(drawer.key, event.target.value)}
+                />
                 <label className="switch">
                   <input
                     type="checkbox"
@@ -129,7 +137,7 @@ export function Setup({
               Back
             </button>
           ) : null}
-          {step < 2 ? (
+          {step < 1 ? (
             <button type="button" className="primary" onClick={nextStep}>
               Next
             </button>
@@ -140,17 +148,6 @@ export function Setup({
           )}
         </div>
       </div>
-    </div>
-  );
-}
-
-function Place({ name, path }: { name: string; path: string }) {
-  return (
-    <div className="setting is-place">
-      <span className="name">{name}</span>
-      <span className="path" title={path}>
-        {path}
-      </span>
     </div>
   );
 }

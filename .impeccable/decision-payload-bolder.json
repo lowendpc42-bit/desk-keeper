@@ -1,0 +1,147 @@
+{
+  "title": "Choose the Orset visual world",
+  "question": "Bolder hand. Foreign forms only, still pinned to your dark grain, soft noise, sharp corners, and clean desk shell.",
+  "options": [
+    {
+      "id": "challenger-split-flap",
+      "label": "Cascade Board Desk",
+      "kicker": "THE ROLL",
+      "lineage": "rail concourse split-flap departure board",
+      "thesis": "The desk as a dark flap board: dense ruled rows, white condensed type, and filing status that cascades into place.",
+      "palette": ["#0B0C0F", "#15171C", "#F4F6FA", "#F5B942", "#C23B3B", "#6E7585"],
+      "materials": ["matte black row faces", "rich grey grain ground", "hairline column rules", "2-4px corners", "amber live lamps"],
+      "viewport": "Side rail over charcoal grain; Desk title and File action sticky; inbox rows as fixed columns for name, destination, size, and state with cascade feedback on change.",
+      "risk": "Cascade motion can feel theatrical if it slows the filing task.",
+      "raised": [
+        { "from": "crouwel-grid-specimen", "raise": "A faint construction grid under the list keeps every column cell-snapped." },
+        { "from": "monochrome-product-marketing", "raise": "Near-monochrome scale first; amber and red appear only as live state." },
+        { "from": "jet-age-ticket-wallet", "raise": "Failed rows take a clear VOID-like cancel treatment instead of vanishing." }
+      ],
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          {"label": "rail", "x": 0, "y": 0, "w": 3, "h": 10, "accent": true},
+          {"label": "title + File", "x": 3, "y": 0, "w": 9, "h": 2},
+          {"label": "filters", "x": 3, "y": 2, "w": 9, "h": 1},
+          {"label": "flap rows", "x": 3, "y": 3, "w": 9, "h": 7}
+        ]
+      },
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse.webp"
+    },
+    {
+      "id": "challenger-mono-product",
+      "label": "Monochrome Proof Shell",
+      "verdict": "wins",
+      "lineage": "monochrome product marketing surface",
+      "thesis": "Almost no color: soft dark grain, one violet accent, and every control proving the task with quiet density.",
+      "palette": ["#0E0F12", "#181A1F", "#2C2F36", "#E8EAEF", "#8B5CF6"],
+      "materials": ["soft radial grain wash", "matte panels", "ghost hairline buttons", "solid accent primary"],
+      "viewport": "Polished dark product shell with grain atmosphere; rail, sticky header, searchable file table; violet only on File and live selection.",
+      "case": "Beats the flap board on both axes for this pinned brief: clearer as everyday software, and closer to the dark grain polish you asked for.",
+      "risk": "Can drift back toward category-default dark UI if the grain and density go soft.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          {"label": "rail", "x": 0, "y": 0, "w": 3, "h": 10},
+          {"label": "header", "x": 3, "y": 0, "w": 9, "h": 2, "accent": true},
+          {"label": "search", "x": 3, "y": 2, "w": 9, "h": 1},
+          {"label": "rows", "x": 3, "y": 3, "w": 9, "h": 7}
+        ]
+      },
+      "hero": "https://impeccable.style/worlds/cards/digital-design-canon-monochrome-product-marketing-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/digital-design-canon-monochrome-product-marketing.webp"
+    },
+    {
+      "id": "challenger-crouwel",
+      "label": "Cell Grid Specimen",
+      "verdict": "competitive",
+      "lineage": "Wim Crouwel gridded type specimen",
+      "thesis": "Visible construction cells hold the desk: monumental title, tiny grotesque labels, one diagonal accent cut.",
+      "palette": ["#0A0A0C", "#DCE0E8", "#3B82F6", "#1A1B20"],
+      "materials": ["visible grid hairlines", "cell-built display type", "stark saturated accent plane"],
+      "viewport": "Rail and work area snapped to a visible cell grid; Desk title built large from the grid; file rows occupy whole cells.",
+      "case": "Holds clarity through ruthless alignment; loses the flap board's live-status drama.",
+      "risk": "Grid lines can become noise on a dense inbox.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          {"label": "rail", "x": 0, "y": 0, "w": 2, "h": 10},
+          {"label": "display title", "x": 2, "y": 0, "w": 10, "h": 3, "accent": true},
+          {"label": "cell list", "x": 2, "y": 3, "w": 10, "h": 7}
+        ]
+      },
+      "hero": "https://impeccable.style/worlds/cards/crouwel-grid-specimen-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/crouwel-grid-specimen.webp"
+    },
+    {
+      "id": "challenger-ticket-wallet",
+      "label": "Coupon Stub Desk",
+      "verdict": "competitive",
+      "lineage": "jet-age airline ticket wallet",
+      "thesis": "Each file is a crisp coupon stub: carbon numerals, hairline fare boxes, and VOID when a move fails.",
+      "palette": ["#0F1420", "#F7F4EF", "#B91C1C", "#1D4ED8", "#6B21A8"],
+      "materials": ["coupon stock panels", "carbon purple figures", "red VOID cancel", "hairline ruled fields"],
+      "viewport": "Dark navy shell with ivory content panels; file rows as coupon fields; Activity undo reads as an unused stub.",
+      "case": "Holds clarity on filed and failed states; loses identification for a daily Downloads tool.",
+      "risk": "Paper-ephemera costume can overpower the task if overbuilt.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          {"label": "rail", "x": 0, "y": 0, "w": 3, "h": 10},
+          {"label": "coupon header", "x": 3, "y": 0, "w": 9, "h": 2, "accent": true},
+          {"label": "stub rows", "x": 3, "y": 2, "w": 9, "h": 8}
+        ]
+      },
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-jet-age-ticket-wallet-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/vernacular-ephemera-jet-age-ticket-wallet.webp"
+    },
+    {
+      "id": "challenger-timetable",
+      "label": "Raked Slide Rack",
+      "verdict": "declined",
+      "lineage": "pocket airline timetable slide rack",
+      "palette": ["#0E0F12", "#C4A35A", "#E8E0D0", "#9F1239"],
+      "materials": ["tinted glass slides", "goldenrod light bed", "single type size"],
+      "case": "Loses both axes once fused: rake and goldenrod fight the dark grain brief and muddy the desk.",
+      "kept": "Rank comes from weight and case, never a second type size.",
+      "hero": "https://impeccable.style/worlds/cards/rw-timetable-slide-rack-hero.webp"
+    },
+    {
+      "id": "challenger-doujin",
+      "label": "Stamp Grid Catalog",
+      "verdict": "declined",
+      "lineage": "convention circle catalog on newsprint",
+      "palette": ["#111111", "#D6D0C4", "#DC2626"],
+      "materials": ["postage-stamp cells", "newsprint grain", "biro circle marks"],
+      "case": "Wrong density metaphor for a filing desk; clarity collapses.",
+      "kept": "Active items get a deliberate mark; visited ones can strike through.",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-doujin-event-catalog-hero.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": false },
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A clean dark desktop organizer shell with a side rail, sticky header, and dense file list.",
+    "palette": ["#111827", "#1F2937", "#3B82F6", "#F9FAFB"],
+    "materials": ["flat panels", "system sans", "soft 8px radius"],
+    "viewport": "Expected product arrangement at full craft: rail, title, actions, searchable rows.",
+    "risk": "Indistinguishable from other dark utilities by design.",
+    "wireframe": {
+      "cols": 12,
+      "rows": 10,
+      "regions": [
+        {"label": "rail", "x": 0, "y": 0, "w": 3, "h": 10},
+        {"label": "header", "x": 3, "y": 0, "w": 9, "h": 2},
+        {"label": "list", "x": 3, "y": 2, "w": 9, "h": 8}
+      ]
+    }
+  },
+  "steer": true
+}

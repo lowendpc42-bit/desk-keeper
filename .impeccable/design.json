@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T02:15:00+06:00",
+  "title": "Design System: Orset",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#111111",
+        "tonalRamp": ["#111111", "#2A2A2A", "#454545", "#6B6B6B", "#A6A6A6", "#CFCFCF", "#E6E6E6", "#FAFAFA"]
+      },
+      "mute": { "role": "neutral", "displayName": "Mute", "canonical": "#6B6B6B" },
+      "structure": { "role": "neutral", "displayName": "Structure", "canonical": "#CFCFCF" },
+      "line": { "role": "neutral", "displayName": "Line", "canonical": "#E6E6E6" },
+      "ground": { "role": "neutral", "displayName": "Ground", "canonical": "#F2F2F2" },
+      "plate": { "role": "neutral", "displayName": "Plate", "canonical": "#FFFFFF" },
+      "rail": { "role": "neutral", "displayName": "Rail", "canonical": "#FAFAFA" },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Live olive",
+        "canonical": "#A6C23F",
+        "tonalRamp": ["#2C3810", "#415418", "#5C7624", "#7A9A32", "#A6C23F", "#C5D98A", "#E4EFCB", "#F4F8E8"]
+      },
+      "danger": { "role": "tertiary", "displayName": "Danger", "canonical": "#B42318" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page titles." },
+      "title": { "displayName": "Title", "purpose": "Wordmark and file names." },
+      "body": { "displayName": "Body", "purpose": "Reading text." },
+      "label": { "displayName": "Label", "purpose": "Filters, meta, and button labels." }
+    },
+    "shadows": [
+      {
+        "name": "plate",
+        "value": "0 1px 1px rgba(17, 17, 17, 0.04), 0 10px 28px rgba(17, 17, 17, 0.05)",
+        "purpose": "White plates, the active nav item, and the search field."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "140ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Color, shadow, and the short press on a primary button."
+      }
+    ],
+    "breakpoints": [
+      { "name": "rail", "value": "840px" },
+      { "name": "icons", "value": "520px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The ready File action. Black pill with the live olive ring.",
+      "html": "<button class=\"ds-btn-primary\">File 6</button>",
+      "css": ".ds-btn-primary { height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: #111111; color: #ffffff; font-family: Satoshi, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: -0.02em; box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px #A6C23F; } .ds-btn-primary:hover { background: #000000; } .ds-btn-primary:active { transform: translateY(1px) scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid #111111; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A quiet action such as Refresh.",
+      "html": "<button class=\"ds-btn-secondary\">Refresh</button>",
+      "css": ".ds-btn-secondary { height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid #CFCFCF; background: #ffffff; color: #111111; font-family: Satoshi, sans-serif; font-size: 14px; font-weight: 500; } .ds-btn-secondary:hover { border-color: #111111; } .ds-btn-secondary:focus-visible { outline: 2px solid #111111; outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "White field. Focus replaces the shadow with a black edge.",
+      "html": "<label class=\"ds-field\"><span>Search</span><input placeholder=\"Search\" /></label>",
+      "css": ".ds-field { display: block; } .ds-field span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); } .ds-field input { width: 100%; height: 42px; border: 1px solid transparent; border-radius: 12px; background: #ffffff; color: #111111; padding: 0 14px; font-family: Satoshi, sans-serif; font-size: 14px; box-shadow: 0 1px 1px rgba(17,17,17,0.04), 0 10px 28px rgba(17,17,17,0.05); } .ds-field input::placeholder { color: #6B6B6B; } .ds-field input:focus { outline: none; border-color: #111111; box-shadow: none; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "Selected filter is an ink pill. The rest are quiet type.",
+      "html": "<button class=\"ds-chip is-on\">All</button><button class=\"ds-chip\">Exe</button>",
+      "css": ".ds-chip { height: 32px; padding: 0 14px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: #6B6B6B; font-family: Satoshi, sans-serif; font-size: 13px; font-weight: 500; } .ds-chip.is-on { background: #111111; color: #ffffff; font-weight: 700; } .ds-chip:hover { color: #111111; background: #ffffff; }"
+    },
+    {
+      "name": "Plate",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A white file group on the grey ground.",
+      "html": "<section class=\"ds-plate\"><div class=\"ds-row\"><strong>loader.txt</strong><span>Documents</span></div></section>",
+      "css": ".ds-plate { background: #ffffff; border: 1px solid #E6E6E6; border-radius: 18px; box-shadow: 0 1px 1px rgba(17,17,17,0.04), 0 10px 28px rgba(17,17,17,0.05); overflow: hidden; } .ds-row { display: flex; justify-content: space-between; gap: 12px; min-height: 50px; align-items: center; padding: 8px 14px; color: #111111; font-family: Satoshi, sans-serif; } .ds-row span { color: #6B6B6B; font-size: 13px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "One neutral scale",
+    "overview": "Orset is a light working surface built almost entirely in one grey ramp. Black is the only solid a person presses. Olive marks only what is live.",
+    "keyCharacteristics": [
+      "One neutral ramp carries the shell",
+      "Black pills are the only filled actions",
+      "Olive is a live ring, never a fill",
+      "White plates on a radial grey ground",
+      "Satoshi only"
+    ],
+    "rules": [
+      {
+        "name": "The Live Ring Rule",
+        "body": "Olive marks only what is live: the ring on a ready primary button, and the Watching dot.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Face Rule",
+        "body": "Satoshi does every job. Do not add a second family.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep the shell on the neutral ramp from #FAFAFA to #111111.",
+      "Do use black for a primary action."
+    ],
+    "donts": [
+      "Don't return the shell to a charcoal ground.",
+      "Don't fill buttons or switches with olive.",
+      "Don't use a second accent or a hard offset shadow."
+    ]
+  }
+}

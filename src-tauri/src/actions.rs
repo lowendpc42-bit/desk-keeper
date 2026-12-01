@@ -228,6 +228,7 @@ fn done_record(
         manifest,
         status: RecordStatus::Done,
         message: message.to_string(),
+        batch: String::new(),
     }
 }
 
@@ -271,7 +272,7 @@ mod tests {
         fs::write(&source, b"hello").unwrap();
         let config = config_for(&inbox, &library);
         let record = perform(&source, &config).unwrap();
-        let filed = inbox.join("Documents").join("notes.txt");
+        let filed = inbox.join("2. Documents").join("notes.txt");
         assert!(filed.is_file());
         assert!(!source.exists());
         assert_eq!(fs::read(&filed).unwrap(), b"hello");
@@ -286,16 +287,16 @@ mod tests {
         let root = Temp(scratch("rename"));
         let inbox = root.0.join("in");
         let library = root.0.join("lib");
-        fs::create_dir_all(inbox.join("Documents")).unwrap();
-        fs::write(inbox.join("Documents").join("notes.txt"), b"old").unwrap();
+        fs::create_dir_all(inbox.join("2. Documents")).unwrap();
+        fs::write(inbox.join("2. Documents").join("notes.txt"), b"old").unwrap();
         let source = inbox.join("notes.txt");
         fs::write(&source, b"new").unwrap();
         let config = config_for(&inbox, &library);
         let record = perform(&source, &config).unwrap();
-        assert!(inbox.join("Documents").join("notes (2).txt").is_file());
+        assert!(inbox.join("2. Documents").join("notes (2).txt").is_file());
         assert!(record.destination.ends_with("notes (2).txt"));
         assert_eq!(
-            fs::read(inbox.join("Documents").join("notes (2).txt")).unwrap(),
+            fs::read(inbox.join("2. Documents").join("notes (2).txt")).unwrap(),
             b"new"
         );
     }
@@ -316,15 +317,15 @@ mod tests {
         );
         let config = config_for(&inbox, &library);
         let record = perform(&zip_path, &config).unwrap();
-        let project = inbox.join("unzip").join("repo");
+        let project = inbox.join("4. Unzip").join("repo");
         assert!(project.join("package.json").is_file());
         assert!(!project.join("repo-main").exists());
-        assert!(inbox.join("archive").join("repo-main.zip").is_file());
+        assert!(inbox.join("3. Archive").join("repo-main.zip").is_file());
         fs::write(project.join("package.json"), b"xxxxxxxxxxxxxxx").unwrap();
         let err = undo(&record).unwrap_err();
         assert!(err.contains("changed"), "{err}");
         assert!(project.join("package.json").is_file());
-        assert!(inbox.join("archive").join("repo-main.zip").is_file());
+        assert!(inbox.join("3. Archive").join("repo-main.zip").is_file());
         assert!(!zip_path.exists());
     }
 
@@ -342,6 +343,6 @@ mod tests {
         assert_eq!(record.kind, RecordKind::Extract);
         undo(&record).unwrap();
         assert!(zip_path.is_file());
-        assert!(!inbox.join("unzip").join("repo").exists());
+        assert!(!inbox.join("4. Unzip").join("repo").exists());
     }
 }

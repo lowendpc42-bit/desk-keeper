@@ -39,6 +39,9 @@ pub struct JournalRecord {
     pub manifest: Vec<FileMark>,
     pub status: RecordStatus,
     pub message: String,
+    /// Files from one File click, or one watch filing, share a batch.
+    #[serde(default)]
+    pub batch: String,
 }
 
 impl JournalRecord {
@@ -53,6 +56,7 @@ impl JournalRecord {
             manifest: Vec::new(),
             status: RecordStatus::Failed,
             message: message.into(),
+            batch: String::new(),
         }
     }
 }
@@ -107,6 +111,32 @@ impl ActionEvent {
             record_id: record.id.clone(),
         }
     }
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct TaskStats {
+    #[serde(default)]
+    pub deleted: u32,
+}
+
+pub fn load_stats(path: &Path) -> Result<TaskStats, String> {
+    if !path.exists() {
+        return Ok(TaskStats::default());
+    }
+    let data = fs::read(path).map_err(|err| err.to_string())?;
+    serde_json::from_slice(&data).map_err(|err| err.to_string())
+}
+
+pub fn save_stats(path: &Path, stats: &TaskStats) -> Result<(), String> {
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent).map_err(|err| err.to_string())?;
+    }
+    let data = serde_json::to_vec_pretty(stats).map_err(|err| err.to_string())?;
+    let temporary = path.with_extension("json.tmp");
+    fs::write(&temporary, data).map_err(|err| err.to_string())?;
+    fs::rename(&temporary, path).map_err(|err| err.to_string())?;
+    Ok(())
 }
 
 pub fn load(path: &Path) -> Result<Vec<JournalRecord>, String> {
