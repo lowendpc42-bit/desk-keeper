@@ -1,0 +1,25 @@
+[package]
+name = "desk-keeper"
+version = "0.1.0"
+description = "File the downloads on your desk"
+authors = ["Desk Keeper"]
+edition = "2021"
+
+[lib]
+name = "desk_keeper_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+flate2 = "1"
+notify = "6.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-dialog = "2"
+tar = "0.4"
+unrar = "0.5"
+zip = "2"
